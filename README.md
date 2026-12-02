@@ -1,26 +1,27 @@
-﻿# 🛡️ SafeSight AI
+# 🛡️ SafeSight AI
 ### AI-Powered Industrial Safety Monitoring System
 
-SafeSight AI is an intelligent workplace safety monitoring system designed to detect Personal Protective Equipment (PPE), monitor workplace safety, identify violations and provide safety insights.
+SafeSight AI is an AI-assisted workplace safety monitoring system designed to detect Personal Protective Equipment (PPE), identify potential safety violations, and provide workplace safety insights.
 
 ## 📌 Project Overview
 
-This project was developed across four milestones, with each milestone adding new features and improvements.
+The project was developed across four milestones, with each milestone adding new features and improvements.
 
 ## 📂 Project Structure
 
-- Milestone-1 – Initial PPE detection system
-- Milestone-2 – Authentication, dashboard and document analysis
-- Milestone-3 – AI Safety Assistant and advanced AI integration
-- Milestone-4 – Unified dashboard and advanced safety analytics
-- Reports – Project milestone documentation
+- `Milestone-1/` – Initial PPE detection system
+- `Milestone-2/` – Authentication, dashboard and document analysis
+- `Milestone-3/` – AI Safety Assistant and AI integration
+- `Milestone-4/` – Unified dashboard and advanced safety analytics
+- `Reports/` – Project milestone documentation, when available
 
 ## ✨ Key Features
 
-- Helmet and human detection
-- PPE and safety violation detection
-- Workplace safety dashboard
+- Human and PPE detection
+- Helmet and safety vest detection
+- Potential safety violation identification
 - User authentication
+- Workplace safety dashboard
 - Safety analytics and statistics
 - Zone-wise safety monitoring
 - Document Intelligence
@@ -32,9 +33,7 @@ This project was developed across four milestones, with each milestone adding ne
 - Python
 - YOLO (Object Detection)
 - FastAPI
-- HTML
-- CSS
-- JavaScript
+- HTML, CSS and JavaScript
 - SQLite
 - LangGraph
 - Git and GitHub
@@ -50,20 +49,22 @@ The trained detection model includes:
 
 ## 🚀 Project Development
 
-The project is organised into four milestone folders to demonstrate its development journey and feature improvements.
-
-Each milestone contains its respective source code and supporting files.
+The repository is organised into four milestone folders. Each folder contains the source code and supporting files for its respective development stage.
 
 ## ⚙️ Running the Project
 
 1. Open the required milestone folder.
-2. Set up the Python virtual environment.
-3. Install the required dependencies from its requirements file, if available.
-4. Configure the required environment variables locally.
-5. Start the FastAPI backend.
-6. Start the frontend and open the dashboard in your browser.
+2. Set up its Python virtual environment.
+3. Install dependencies from the available requirements file.
+4. Configure required environment variables locally.
+5. Start the FastAPI backend using that milestone's instructions.
+6. Start the frontend and open it in your browser.
 
-Refer to the individual milestone folders for their implementation details.
+Refer to the individual milestone folders for implementation and setup details.
+
+## ⚠️ Model Limitations
+
+The current model supports Helmet, Human, No Helmet and Vest classes. Goggles detection is not supported. Detection results may be incorrect, so this prototype should not be used as the sole basis for real-world safety decisions.
 
 ## 👩‍💻 Project Repository
 
