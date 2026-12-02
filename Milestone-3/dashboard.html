@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSight AI - Milestone 3 Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fa;
+            color: #263445;
+        }
+
+        header {
+            background: #142b45;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            margin-top: 6px;
+            color: #d6e2ef;
+        }
+
+        .logout {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1250px;
+            margin: 28px auto;
+        }
+
+        .section-heading {
+            margin: 25px 0 15px;
+            color: #173b60;
+        }
+
+        .panel {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 9px rgba(0,0,0,0.07);
+        }
+
+        .panel h2 {
+            color: #173b60;
+            margin-bottom: 12px;
+        }
+
+        .panel-description {
+            color: #65758a;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 17px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 9px;
+            border-left: 5px solid #2471a3;
+            box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            color: #65758a;
+            margin-bottom: 12px;
+        }
+
+        .stat-card strong {
+            font-size: 30px;
+            color: #173b60;
+        }
+
+        .chart-row {
+            margin: 19px 0;
+        }
+
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .progress {
+            width: 100%;
+            height: 13px;
+            background: #e7edf4;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #2980b9;
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+
+        .action-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .action-button,
+        button {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .action-button:hover,
+        button:hover {
+            background: #124d7d;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .secondary-button {
+            background: #52677d;
+        }
+
+        input[type="file"],
+        textarea {
+            display: block;
+            width: 100%;
+            margin: 15px 0;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .status {
+            margin-top: 12px;
+            color: #52677d;
+            line-height: 1.5;
+        }
+
+        .result-box {
+            margin-top: 18px;
+            padding: 17px;
+            background: #f3f7fb;
+            border-radius: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-box h3,
+        .result-box h4 {
+            margin: 12px 0;
+            color: #173b60;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+            font-family: Arial, sans-serif;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            border: 1px solid #dce3eb;
+            padding: 12px;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        th {
+            background: #eaf1f8;
+            color: #173b60;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .monitor-status {
+            padding: 13px;
+            background: #fff4e5;
+            border-left: 4px solid #e69b27;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        footer {
+            background: #142b45;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 35px;
+        }
+
+        @media(max-width: 600px) {
+            main {
+                width: 94%;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>SafeSight AI</h1>
+        <p>AI Powered Industrial Safety Monitoring System</p>
+    </div>
+
+    <a href="index.html" class="logout" id="logout">Logout</a>
+</header>
+
+<main>
+
+    <!-- 1. SAFETY OVERVIEW -->
+
+    <h2 class="section-heading">Safety Overview</h2>
+
+    <section class="panel">
+        <p class="panel-description">
+            Monitor workplace safety statistics and inspection activity.
+        </p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Sessions</h3>
+                <strong id="total-sessions">Loading...</strong>
+                <p>Recorded analysis sessions</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total People</h3>
+                <strong id="total-people">Loading...</strong>
+                <p>People detected</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Helmets</h3>
+                <strong id="total-helmets">Loading...</strong>
+                <p>Helmet detections</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Violations</h3>
+                <strong id="total-violations">Loading...</strong>
+                <p>Recorded violations</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Detections</h3>
+                <strong id="total-detections">Loading...</strong>
+                <p>All recorded detections</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2. SAFETY ANALYTICS -->
+
+    <section class="panel">
+        <h2>Safety Analytics</h2>
+
+        <p class="panel-description">
+            Visual overview based on the available dashboard statistics.
+        </p>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>People Detected</span>
+                <span id="chart-people-label">0</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" id="chart-people"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>Helmet Detections</span>
+                <span id="chart-helmets-label">0</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" id="chart-helmets"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>Safety Violations</span>
+                <span id="chart-violations-label">0</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" id="chart-violations"></div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-label">
+                <span>Total Detections</span>
+                <span id="chart-detections-label">0</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" id="chart-detections"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PPE STATISTICS -->
+
+    <section class="panel">
+        <h2>PPE Statistics</h2>
+
+        <p class="panel-description">
+            Available personal protective equipment detection totals.
+        </p>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>People Detected</h3>
+                <strong id="ppe-people">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <h3>Helmets Detected</h3>
+                <strong id="ppe-helmets">0</strong>
+            </div>
+
+        </div>
+
+        <p class="status">
+            Note: These values are detection totals, not a certified PPE
+            compliance percentage.
+        </p>
+
+        <div class="action-links">
+            <a class="action-button" href="ppe-detection.html">
+                Open PPE Analysis
+            </a>
+        </div>
+    </section>
+
+    <!-- 4. WORKPLACE MONITORING -->
+
+    <section class="panel">
+        <h2>Workplace Monitoring</h2>
+
+        <p class="panel-description">
+            Workplace monitoring and image-based safety inspection.
+        </p>
+
+        <div class="monitor-status">
+            <strong>Live Monitoring Not Connected</strong>
+            <p>Live camera monitoring is not currently configured.</p>
+        </div>
+
+        <p>You can still upload workplace images for PPE analysis.</p>
+
+        <div class="action-links">
+            <a class="action-button" href="ppe-detection.html">
+                Open PPE Analysis
+            </a>
+
+            <a class="action-button secondary-button"
+               href="#document-section">
+                Document Intelligence
+            </a>
+        </div>
+    </section>
+
+    <!-- 5. QUICK ACTIONS -->
+
+    <section class="panel">
+        <h2>Quick Actions</h2>
+
+        <p class="panel-description">
+            Access the main SafeSight AI features.
+        </p>
+
+        <div class="action-links">
+            <a class="action-button" href="ppe-detection.html">
+                Analyse PPE
+            </a>
+
+            <a class="action-button secondary-button"
+               href="#document-section">
+                Analyse Safety Document
+            </a>
+
+            <a class="action-button secondary-button"
+               href="#violations-section">
+                View Violations
+            </a>
+
+            <a class="action-button secondary-button"
+               href="#assistant-section">
+                Ask AI Assistant
+            </a>
+        </div>
+    </section>
+
+    <!-- 6. DOCUMENT INTELLIGENCE -->
+
+    <section class="panel" id="document-section">
+        <h2>Document Intelligence</h2>
+
+        <p class="panel-description">
+            Upload a workplace safety PDF or DOCX document for analysis.
+        </p>
+
+        <input
+            type="file"
+            id="document-input"
+            accept=".pdf,.docx"
+        >
+
+        <button id="document-upload-button">
+            Upload and Analyse
+        </button>
+
+        <p id="document-status" class="status"></p>
+
+        <div id="document-results" class="result-box"
+             style="display:none;">
+
+            <h3>Document Analysis Results</h3>
+
+            <p id="document-pages">Pages: --</p>
+            <p id="document-words">Words: --</p>
+
+            <p>
+                Analysis Method:
+                <strong id="analysis-source">Not available</strong>
+            </p>
+
+            <h4>Safety Analysis</h4>
+            <pre id="document-analysis"></pre>
+
+            <h4>Extracted Document Text</h4>
+            <pre id="document-summary"></pre>
+
+            <p class="status">
+                This automated report is preliminary and is not a certified
+                workplace safety audit.
+            </p>
+        </div>
+    </section>
+
+    <!-- 7. AI SAFETY ASSISTANT - M3 -->
+
+    <section class="panel" id="assistant-section">
+        <h2>AI Safety Assistant</h2>
+
+        <p class="panel-description">
+            Ask questions about workplace safety, PPE rules and safety reports.
+            The assistant uses a LangGraph workflow to process questions and
+            retrieve available safety context.
+        </p>
+
+        <textarea
+            id="assistant-question"
+            rows="4"
+            maxlength="2000"
+            placeholder="Example: What are workplace PPE safety rules?"
+        ></textarea>
+
+        <button id="assistant-ask-button">
+            Ask AI Assistant
+        </button>
+
+        <p id="assistant-status" class="status"></p>
+
+        <div id="assistant-results" class="result-box"
+             style="display:none;">
+
+            <h3>Assistant Response</h3>
+
+            <p>
+                Response Source:
+                <strong id="assistant-source"></strong>
+            </p>
+
+            <pre id="assistant-answer"></pre>
+        </div>
+    </section>
+
+    <!-- 8. RECENT SAFETY VIOLATIONS -->
+
+    <section class="panel" id="violations-section">
+        <h2>Recent Safety Violations</h2>
+
+        <p id="violation-status" class="status">
+            Loading reports...
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Violation Details</th>
+                        <th>Information</th>
+                    </tr>
+                </thead>
+
+                <tbody id="violation-list"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    SafeSight AI Milestone 3 |
+    AI Powered Industrial Safety Monitoring
+</footer>
+
+<script>
+
+    const API_BASE = "http://127.0.0.1:8000";
+
+    // UPDATE PROGRESS BARS
+
+    function updateBar(barId, labelId, value, maximum) {
+
+        const number = Number(value) || 0;
+
+        const percentage = maximum > 0
+            ? Math.min((number / maximum) * 100, 100)
+            : 0;
+
+        document.getElementById(barId).style.width =
+            percentage + "%";
+
+        document.getElementById(labelId).textContent = number;
+    }
+
+
+    // DASHBOARD STATISTICS
+
+    async function loadDashboardStats() {
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/dashboard/stats`
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    `Dashboard API error: ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            const sessions = Number(data.total_sessions) || 0;
+            const people = Number(data.total_people) || 0;
+            const helmets = Number(data.total_helmets) || 0;
+            const violations = Number(data.total_violations) || 0;
+            const detections = Number(data.total_detections) || 0;
+
+            document.getElementById("total-sessions").textContent = sessions;
+            document.getElementById("total-people").textContent = people;
+            document.getElementById("total-helmets").textContent = helmets;
+            document.getElementById("total-violations").textContent = violations;
+            document.getElementById("total-detections").textContent = detections;
+
+            const maximum = Math.max(
+                people, helmets, violations, detections, 1
+            );
+
+            updateBar(
+                "chart-people",
+                "chart-people-label",
+                people,
+                maximum
+            );
+
+            updateBar(
+                "chart-helmets",
+                "chart-helmets-label",
+                helmets,
+                maximum
+            );
+
+            updateBar(
+                "chart-violations",
+                "chart-violations-label",
+                violations,
+                maximum
+            );
+
+            updateBar(
+                "chart-detections",
+                "chart-detections-label",
+                detections,
+                maximum
+            );
+
+            document.getElementById("ppe-people").textContent = people;
+            document.getElementById("ppe-helmets").textContent = helmets;
+
+        } catch (error) {
+
+            console.error("Statistics error:", error);
+
+            document.getElementById("total-sessions").textContent = "N/A";
+            document.getElementById("total-people").textContent = "N/A";
+            document.getElementById("total-helmets").textContent = "N/A";
+            document.getElementById("total-violations").textContent = "N/A";
+            document.getElementById("total-detections").textContent = "N/A";
+        }
+    }
+
+
+    // RECENT SAFETY VIOLATIONS
+
+    async function loadViolations() {
+
+        const status = document.getElementById("violation-status");
+        const list = document.getElementById("violation-list");
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/dashboard/violations`
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    `Violations API error: ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            list.innerHTML = "";
+
+            const violations = Array.isArray(data)
+                ? data
+                : (data.reports || []);
+
+            if (violations.length === 0) {
+                status.textContent =
+                    "No recent violation reports found.";
+                return;
+            }
+
+            status.textContent =
+                `Total Violation Records: ${
+                    data.total_violation_records ?? violations.length
+                }`;
+
+            violations.forEach(item => {
+
+                const row = document.createElement("tr");
+
+                const firstCell = document.createElement("td");
+
+                firstCell.textContent =
+                    `Analysis #${item.analysis_id} - No Helmet Violation`;
+
+                const secondCell = document.createElement("td");
+
+                secondCell.textContent =
+                    `People: ${item.people_count} | ` +
+                    `Helmets: ${item.helmet_count} | ` +
+                    `No Helmet: ${item.no_helmet_count} | ` +
+                    `Violations: ${item.violation_count} | ` +
+                    `Date: ${item.created_at}`;
+
+                row.appendChild(firstCell);
+                row.appendChild(secondCell);
+
+                list.appendChild(row);
+            });
+
+        } catch (error) {
+
+            console.error("Violation loading error:", error);
+
+            status.textContent =
+                "Could not load violation reports: " + error.message;
+        }
+    }
+
+
+    // DOCUMENT INTELLIGENCE
+
+    const documentInput =
+        document.getElementById("document-input");
+
+    const uploadButton =
+        document.getElementById("document-upload-button");
+
+    const documentStatus =
+        document.getElementById("document-status");
+
+    const documentResults =
+        document.getElementById("document-results");
+
+
+    uploadButton.addEventListener("click", async () => {
+
+        const file = documentInput.files[0];
+
+        if (!file) {
+            documentStatus.textContent =
+                "Please select a PDF or DOCX file.";
+            return;
+        }
+
+        const allowedExtensions = [".pdf", ".docx"];
+
+        const extension = file.name
+            .substring(file.name.lastIndexOf("."))
+            .toLowerCase();
+
+        if (!allowedExtensions.includes(extension)) {
+            documentStatus.textContent =
+                "Only PDF and DOCX files are supported.";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            documentStatus.textContent =
+                "File size must be below 10 MB.";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        uploadButton.disabled = true;
+
+        documentStatus.textContent =
+            "Uploading and analysing document...";
+
+        documentResults.style.display = "none";
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/documents/analyze`,
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Document analysis failed."
+                );
+            }
+
+            document.getElementById("document-pages").textContent =
+                "Pages: " + (data.total_pages ?? "N/A");
+
+            document.getElementById("document-words").textContent =
+                "Words: " + (data.word_count ?? "N/A");
+
+            document.getElementById("analysis-source").textContent =
+                data.analysis_source || "Not available";
+
+            document.getElementById("document-analysis").textContent =
+                data.analysis || "No analysis returned.";
+
+            document.getElementById("document-summary").textContent =
+                data.extracted_text || "No extracted text returned.";
+
+            documentStatus.textContent =
+                data.message || "Document analysed successfully.";
+
+            documentResults.style.display = "block";
+
+        } catch (error) {
+
+            documentStatus.textContent =
+                "Error: " + error.message;
+
+        } finally {
+
+            uploadButton.disabled = false;
+        }
+    });
+
+
+    // AI SAFETY ASSISTANT - LANGGRAPH API
+
+    const assistantQuestion =
+        document.getElementById("assistant-question");
+
+    const assistantButton =
+        document.getElementById("assistant-ask-button");
+
+    const assistantStatus =
+        document.getElementById("assistant-status");
+
+    const assistantResults =
+        document.getElementById("assistant-results");
+
+
+    async function askSafetyAssistant() {
+
+        const question = assistantQuestion.value.trim();
+
+        if (!question) {
+            assistantStatus.textContent =
+                "Please enter a safety question.";
+            return;
+        }
+
+        assistantButton.disabled = true;
+
+        assistantStatus.textContent =
+            "Processing your question...";
+
+        assistantResults.style.display = "none";
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/assistant/ask`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        query: question
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Assistant request failed."
+                );
+            }
+
+            document.getElementById("assistant-answer").textContent =
+                data.answer || "No answer returned.";
+
+            document.getElementById("assistant-source").textContent =
+                data.ai_generated
+                    ? "Gemini AI"
+                    : "Local Fallback";
+
+            assistantResults.style.display = "block";
+
+            assistantStatus.textContent =
+                "Response generated successfully.";
+
+        } catch (error) {
+
+            assistantStatus.textContent =
+                "Error: " + error.message;
+
+        } finally {
+
+            assistantButton.disabled = false;
+        }
+    }
+
+
+    assistantButton.addEventListener(
+        "click",
+        askSafetyAssistant
+    );
+
+    assistantQuestion.addEventListener("keydown", event => {
+
+        if (event.key === "Enter" && event.ctrlKey) {
+            askSafetyAssistant();
+        }
+    });
+
+
+    // LOGOUT
+
+    document.getElementById("logout").addEventListener("click", () => {
+        localStorage.removeItem("access_token");
+    });
+
+
+    // LOAD DASHBOARD DATA
+
+    loadDashboardStats();
+    loadViolations();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSight AI | PPE Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: white;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #172337;
+            border-radius: 15px;
+        }
+
+        h1 { color: #60a5fa; }
+
+        .upload-box {
+            margin-top: 25px;
+            padding: 35px 20px;
+            border: 2px dashed #60a5fa;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        input { margin: 20px 0; }
+
+        button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        img {
+            display: none;
+            max-width: 100%;
+            max-height: 350px;
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+
+        #message {
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .results {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #0b1220;
+            border-radius: 12px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .result-card {
+            padding: 15px;
+            background: #1e293b;
+            border-radius: 8px;
+        }
+
+        .result-card h3 {
+            margin: 0 0 8px;
+            color: #93c5fd;
+            font-size: 15px;
+        }
+
+        .result-card p {
+            margin: 0;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .annotated-section {
+            margin-top: 25px;
+        }
+
+        .annotated-section img {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .result-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛡️ PPE Detection</h1>
+    <p>Upload a workplace image for AI-powered safety analysis.</p>
+
+    <div class="upload-box">
+
+        <h3>Select Workplace Image</h3>
+
+        <input
+            type="file"
+            id="image-input"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <img id="image-preview" alt="Selected workplace image">
+
+        <br>
+
+        <button id="analyse-button" disabled>
+            Analyse Image
+        </button>
+
+        <p id="message" aria-live="polite"></p>
+
+    </div>
+
+    <div class="results" id="results">
+
+        <h2>Analysis Results</h2>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <h3>People Detected</h3>
+                <p id="people-count">0</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Helmets Detected</h3>
+                <p id="helmet-count">0</p>
+            </div>
+
+            <div class="result-card">
+                <h3>No-Helmet Detections</h3>
+                <p id="no-helmet-count">0</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Vests Detected</h3>
+                <p id="vest-count">0</p>
+            </div>
+
+            <div class="result-card">
+                <h3>Total Detections</h3>
+                <p id="total-count">0</p>
+            </div>
+
+            <div class="result-card">
+                <h3>No-Helmet Violations</h3>
+                <p id="violation-count">0</p>
+            </div>
+
+        </div>
+
+        <div class="annotated-section">
+            <h3>AI Annotated Image</h3>
+            <img id="annotated-image" alt="AI annotated analysis result">
+        </div>
+
+        <p id="analysis-id"></p>
+
+    </div>
+
+</div>
+
+<script>
+    const API_URL = "http://127.0.0.1:8000";
+
+    const imageInput = document.getElementById("image-input");
+    const imagePreview = document.getElementById("image-preview");
+    const analyseButton = document.getElementById("analyse-button");
+    const message = document.getElementById("message");
+    const resultsSection = document.getElementById("results");
+
+    let selectedFile = null;
+    let previewUrl = null;
+
+    imageInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            message.textContent = "Please select a JPG, PNG or WEBP image.";
+            selectedFile = null;
+            analyseButton.disabled = true;
+            imagePreview.style.display = "none";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            message.textContent = "Image must not exceed 10 MB.";
+            selectedFile = null;
+            analyseButton.disabled = true;
+            imagePreview.style.display = "none";
+            return;
+        }
+
+        selectedFile = file;
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+        }
+
+        previewUrl = URL.createObjectURL(file);
+        imagePreview.src = previewUrl;
+        imagePreview.style.display = "block";
+
+        analyseButton.disabled = false;
+        resultsSection.style.display = "none";
+        message.textContent = "Image selected successfully.";
+
+    });
+
+    analyseButton.addEventListener("click", async function () {
+
+        if (!selectedFile) return;
+
+        analyseButton.disabled = true;
+        message.textContent = "AI is analysing your image. Please wait...";
+
+        const formData = new FormData();
+        formData.append("file", selectedFile);
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/analysis/analyze`,
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Image analysis failed.");
+            }
+
+            document.getElementById("people-count").textContent =
+                data.people_count;
+
+            document.getElementById("helmet-count").textContent =
+                data.helmet_count;
+
+            document.getElementById("no-helmet-count").textContent =
+                data.no_helmet_count;
+
+            document.getElementById("vest-count").textContent =
+                data.vest_count;
+
+            document.getElementById("total-count").textContent =
+                data.total_detections;
+
+            document.getElementById("violation-count").textContent =
+                data.violation_count;
+
+            document.getElementById("analysis-id").textContent =
+                `Analysis ID: ${data.analysis_id}`;
+
+            const annotatedImage = document.getElementById("annotated-image");
+
+            annotatedImage.src =
+                `${API_URL}${data.annotated_image_url}?t=${Date.now()}`;
+
+            resultsSection.style.display = "block";
+
+            message.textContent = "Analysis completed successfully!";
+
+        } catch (error) {
+
+            message.textContent =
+                "Error: " + error.message;
+
+        } finally {
+
+            analyseButton.disabled = false;
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

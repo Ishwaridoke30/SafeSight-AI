@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+sqlalchemy
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+email-validator
+langgraph==1.2.22

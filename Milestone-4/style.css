@@ -1,0 +1,233 @@
+
+/* =====================================
+   SAFESIGHT AI - LIGHT LOGIN DESIGN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f3f7fc;
+    color: #172b4d;
+}
+
+/* Main Layout */
+.page-container {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Left Brand Section */
+.brand-section {
+    width: 50%;
+    background: linear-gradient(145deg, #e8f3ff, #dceeff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 70px;
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 18px;
+}
+
+.brand-section h1 {
+    font-size: 42px;
+    color: #123c69;
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+.brand-section > p {
+    color: #526982;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 480px;
+}
+
+.features {
+    margin-top: 45px;
+}
+
+.features p {
+    margin: 20px 0;
+    color: #294b70;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Right Authentication Section */
+.auth-section {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: #f8fafc;
+}
+
+/* Login Card */
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border: 1px solid #e2eaf3;
+    border-radius: 18px;
+    padding: 42px;
+    box-shadow: 0 15px 45px rgba(30, 64, 100, 0.10);
+}
+
+.auth-card h2 {
+    font-size: 29px;
+    color: #173b63;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    color: #718096;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Form Fields */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #344b65;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #d5dfeb;
+    background: #fbfdff;
+    color: #172b4d;
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #238b9e;
+    box-shadow: 0 0 0 3px rgba(35, 139, 158, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #9aa9ba;
+}
+
+/* Login and Register Button */
+#submit-button {
+    width: 100%;
+    padding: 15px;
+    background: #174a78;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#submit-button:hover {
+    background: #123b62;
+}
+
+#submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Switch Login/Register */
+.switch-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #718096;
+    font-size: 14px;
+}
+
+#switch-button {
+    background: none;
+    border: none;
+    color: #168397;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+#switch-button:hover {
+    color: #106477;
+    text-decoration: underline;
+}
+
+/* Messages */
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: #287a58;
+}
+
+/* Keep registration field hidden during login */
+[hidden] {
+    display: none !important;
+}
+
+/* Keyboard Accessibility */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(35, 139, 158, 0.25);
+    outline-offset: 2px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 800px) {
+    .page-container {
+        flex-direction: column;
+    }
+
+    .brand-section,
+    .auth-section {
+        width: 100%;
+    }
+
+    .brand-section {
+        padding: 35px 25px;
+    }
+
+    .brand-section h1 {
+        font-size: 32px;
+    }
+
+    .features {
+        margin-top: 20px;
+    }
+
+    .features p {
+        margin: 12px 0;
+    }
+
+    .auth-section {
+        padding: 25px 15px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+}

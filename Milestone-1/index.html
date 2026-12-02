@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeSight AI | Safety Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✓</div>
+        <div>
+          <h2>SafeSight <span>AI</span></h2>
+          <small>WORKPLACE SAFETY</small>
+        </div>
+      </div>
+
+      <p class="section-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="inspection">▣ <span>Analyze Media</span></button>
+        <button class="nav-item" data-page="history">◷ <span>Analysis History</span></button>
+        <button class="nav-item" data-page="analytics">▥ <span>Analytics</span></button>
+        <button class="nav-item" data-page="reports">▤ <span>Reports</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>Settings</span></button>
+      </nav>
+
+      <div class="system-card">
+        <span class="status-dot"></span>
+        <strong>System status</strong>
+        <p id="backendStatus">Checking AI backend...</p>
+      </div>
+      <small class="sidebar-footer">SAFESIGHT AI · VERSION 1.0</small>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p>AI-powered workplace safety monitoring</p>
+        </div>
+        <div class="top-actions">
+          <span class="connection-pill" id="connectionPill">● Checking connection</span>
+          <div class="avatar">AI</div>
+        </div>
+      </header>
+
+      <section class="page" id="dashboardPage">
+        <div class="welcome">
+          <div>
+            <h2>Operational Overview</h2>
+            <p>Live safety monitoring and compliance insights</p>
+          </div>
+          <button class="primary-btn" id="newAnalysisBtn">＋ New Analysis</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-heading">TOTAL ANALYSES <span>▧</span></div>
+            <h2 id="totalAnalyses">0</h2>
+            <small>Images inspected</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading">IMAGES ANALYZED <span>▣</span></div>
+            <h2 id="imagesAnalyzed">0</h2>
+            <small>This session</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading">TOTAL DETECTIONS <span>◎</span></div>
+            <h2 id="totalDetections">0</h2>
+            <small>Objects detected by AI</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-heading">PPE VIOLATIONS <span>⚠</span></div>
+            <h2 id="ppeViolations">0</h2>
+            <small>No-helmet detections</small>
+          </article>
+          <article class="stat-card highlight-card">
+            <div class="stat-heading">MODEL STATUS <span>✦</span></div>
+            <h2 id="modelStatus">Checking</h2>
+            <small id="modelClasses">Connecting to FastAPI</small>
+          </article>
+        </div>
+
+        <div class="charts-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div><h3>Detections by Category</h3><p>Based on actual inspection results</p></div>
+            </div>
+            <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <div><h3>Detection Distribution</h3><p>Detected object categories</p></div>
+            </div>
+            <div class="chart-wrap"><canvas id="distributionChart"></canvas></div>
+          </article>
+        </div>
+
+        <article class="panel recent-panel">
+          <div class="panel-heading">
+            <div><h3>Recent Inspections</h3><p>Your latest image analyses</p></div>
+            <button class="secondary-btn" id="viewHistoryBtn">View History →</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>IMAGE</th><th>DATE & TIME</th><th>DETECTIONS</th><th>STATUS</th></tr></thead>
+              <tbody id="recentTable">
+                <tr><td colspan="4" class="empty-state">No inspections yet. Analyze an image to get started.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="page hidden" id="inspectionPage">
+        <div class="welcome">
+          <div><h2>Analyze Media</h2><p>Upload a workplace image for AI-assisted PPE inspection.</p></div>
+        </div>
+        <div class="inspection-grid">
+          <article class="panel">
+            <h3>Upload an image</h3>
+            <p class="muted">Select a JPG, PNG or WEBP image.</p>
+            <label class="upload-box" for="imageInput">
+              <span class="upload-symbol">↑</span>
+              <strong>Click to select an image</strong>
+              <span>or choose a file from your computer</span>
+              <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <div id="previewContainer" class="preview-container hidden">
+              <img id="imagePreview" alt="Selected workplace image">
+              <button id="removeImageBtn" class="secondary-btn">Remove image</button>
+            </div>
+            <button id="inspectBtn" class="primary-btn full-btn" disabled>Run AI Inspection</button>
+            <p class="muted" id="inspectionMessage" role="status">Connect to the backend to begin.</p>
+          </article>
+          <article class="panel">
+            <h3>Detection Results</h3>
+            <p class="muted">Results returned by the AI model</p>
+            <div id="resultSummary" class="result-summary">No inspection performed yet.</div>
+            <div id="detectionList" class="detection-list"></div>
+            <div class="notice">This prototype supports helmet, person, no-helmet and vest classes. Goggles are not supported by the current model. Always verify results before making workplace safety decisions.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page hidden" id="historyPage">
+        <div class="welcome"><div><h2>Analysis History</h2><p>Images inspected during this browser session.</p></div></div>
+        <article class="panel table-scroll">
+          <table>
+            <thead><tr><th>IMAGE</th><th>DATE & TIME</th><th>DETECTIONS</th><th>VIOLATIONS</th><th>STATUS</th></tr></thead>
+            <tbody id="historyTable"><tr><td colspan="5" class="empty-state">No analysis history yet.</td></tr></tbody>
+          </table>
+        </article>
+      </section>
+
+      <section class="page hidden" id="analyticsPage">
+        <div class="welcome"><div><h2>Safety Analytics</h2><p>Summary of real detections from this session.</p></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-heading">HELMETS DETECTED</div><h2 id="helmetCount">0</h2></article>
+          <article class="stat-card"><div class="stat-heading">VESTS DETECTED</div><h2 id="vestCount">0</h2></article>
+          <article class="stat-card"><div class="stat-heading">PEOPLE DETECTED</div><h2 id="humanCount">0</h2></article>
+          <article class="stat-card"><div class="stat-heading">NO-HELMET DETECTIONS</div><h2 id="noHelmetCount">0</h2></article>
+        </div>
+        <article class="panel"><h3>Category Breakdown</h3><div class="chart-wrap"><canvas id="analyticsChart"></canvas></div></article>
+      </section>
+
+      <section class="page hidden" id="reportsPage">
+        <div class="welcome"><div><h2>Reports</h2><p>Export the inspection records from this session.</p></div></div>
+        <article class="panel">
+          <h3>Inspection report</h3>
+          <p class="muted">Download a CSV containing timestamps, detection counts and model results for your inspections.</p>
+          <button class="primary-btn" id="exportBtn">↓ Export CSV Report</button>
+          <p class="muted" id="reportMessage"></p>
+        </article>
+      </section>
+
+      <section class="page hidden" id="settingsPage">
+        <div class="welcome"><div><h2>Settings</h2><p>Backend and model information.</p></div></div>
+        <article class="panel settings-panel">
+          <h3>AI Backend</h3>
+          <p><strong>API endpoint:</strong> http://127.0.0.1:8000</p>
+          <p><strong>Connection:</strong> <span id="settingsConnection">Checking...</span></p>
+          <p><strong>Supported classes:</strong> helmet, human, no-helmet, vest</p>
+          <p><strong>Goggles:</strong> Not supported by the current model</p>
+          <button class="secondary-btn" id="recheckBtn">Check connection again</button>
+        </article>
+      </section>
+
+      <footer>SafeSight AI · AI-assisted workplace safety monitoring · Prototype</footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
